@@ -8,6 +8,8 @@ services:
       - POSTGRES_DB=n8n_db
     volumes:
       - postgres_storage:/var/lib/postgresql/data
+    networks:
+      - iot_network
 
   n8n:
     image: docker.n8n.io/n8nio/n8n
@@ -26,6 +28,8 @@ services:
       - n8n_storage:/home/node/.n8n
     depends_on:
       - db
+    networks:
+      - iot_network
 
   node-red:
     image: nodered/node-red:latest
@@ -34,6 +38,8 @@ services:
       - "1880:1880"
     volumes:
       - node_red_storage:/data
+    networks:
+      - iot_network
 
   rabbitmq:
     image: rabbitmq:3-management
@@ -46,9 +52,23 @@ services:
       - RABBITMQ_DEFAULT_PASS=guest
     volumes:
       - rabbitmq_storage:/var/lib/rabbitmq
+    networks:
+      - iot_network
+
+  mailhog:
+    image: mailhog/mailhog
+    restart: always
+    ports:
+      - "8025:8025"
+      - "1025:1025"
+    networks:
+      - iot_network
 
 volumes:
   postgres_storage:
   n8n_storage:
   node_red_storage:
   rabbitmq_storage:
+
+networks:
+  iot_network:
