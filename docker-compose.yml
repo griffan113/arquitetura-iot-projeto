@@ -64,11 +64,25 @@ services:
     networks:
       - iot_network
 
+  grafana:
+    image: grafana/grafana:latest
+    restart: always
+    ports:
+      - "3001:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    volumes:
+      - grafana_storage:/var/lib/grafana
+    networks:
+      - iot_network
+
 volumes:
   postgres_storage:
   n8n_storage:
   node_red_storage:
   rabbitmq_storage:
+  grafana_storage:
 
 networks:
   iot_network:
