@@ -31,16 +31,6 @@ services:
     networks:
       - iot_network
 
-  node-red:
-    image: nodered/node-red:latest
-    restart: always
-    ports:
-      - "1880:1880"
-    volumes:
-      - node_red_storage:/data
-    networks:
-      - iot_network
-
   rabbitmq:
     image: rabbitmq:3-management
     restart: always
@@ -80,7 +70,6 @@ services:
 volumes:
   postgres_storage:
   n8n_storage:
-  node_red_storage:
   rabbitmq_storage:
   grafana_storage:
 
