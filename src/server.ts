@@ -1,7 +1,7 @@
 import Fastify from "fastify";
 
 import { connectToRabbitMQ } from "./amqp.ts";
-import { generateFakeSensorData } from "./fakeData.ts";
+import { generateBulkSensorData, generateFakeSensorData } from "./fakeData.ts";
 
 const fastify = Fastify({});
 
@@ -23,9 +23,7 @@ fastify.post("/events/create", async function handler(_request, reply) {
 fastify.post("/events/create-bulk", async function handler(_request, reply) {
   const bulkSize = 10;
 
-  const bulkData = Array.from({ length: bulkSize }, () =>
-    generateFakeSensorData(),
-  );
+  const bulkData = generateBulkSensorData(bulkSize);
 
   bulkData.forEach((data) => {
     channel.sendToQueue(queue, Buffer.from(JSON.stringify(data)));
